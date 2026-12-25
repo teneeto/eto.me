@@ -1,113 +1,63 @@
-export type Project = {
+export type Product = {
   name: string;
   image: string;
   imageAlt: string;
-  summary: string;
   role: string;
-  stack: string[];
-  links: { label: string; href: string }[];
+  summary: string;
+  href: string;
 };
 
-export const expensify: Project = {
-  name: "Expensify",
-  image: "expensify",
-  imageAlt: "Expensify home page with the headline Travel and expense, at the speed of chat",
-  summary:
-    "Expensify’s app runs on iOS, Android and the web from one React Native codebase. I built its accounting page, QuickBooks Online settings and tax tracking that keeps working offline.",
-  role: "Senior React Native Engineer, through Callstack",
-  stack: ["React Native", "React Native Web", "TypeScript", "Onyx"],
-  links: [
-    {
-      label: "My pull requests",
-      href: "https://github.com/Expensify/App/pulls?q=is%3Apr+author%3Ateneeto+is%3Amerged",
-    },
-    { label: "Web app", href: "https://new.expensify.com/" },
-    { label: "App Store", href: "https://apps.apple.com/us/app/expensify-travel-expense/id471713959" },
-    { label: "Google Play", href: "https://play.google.com/store/apps/details?id=org.me.mobiexpensifyg" },
-  ],
-};
-
-export const projects: Project[] = [
+export const products: Product[] = [
   {
-    name: "React Navigation",
-    image: "react-navigation",
-    imageAlt: "React Navigation home page",
+    name: "Clooza",
+    image: "clooza",
+    imageAlt: "Clooza home page with the headline Turn what you create into a business without borders",
+    role: "Co-founder and software engineer, 2025",
     summary:
-      "The routing and navigation library for React Native. I added an animation option to bottom tabs, so apps can animate the move from one tab to the next.",
-    role: "Open-source contributor",
-    stack: ["React Native", "TypeScript"],
-    links: [
-      { label: "Pull request", href: "https://github.com/react-navigation/react-navigation/pull/11323" },
-      { label: "Website", href: "https://reactnavigation.org/" },
-    ],
+      "A platform where creators sell tickets, products and creative work. I led frontend development on web and mobile in React, React Native and TypeScript.",
+    href: "https://clooza.com/",
   },
   {
-    name: "React Native Paper",
-    image: "react-native-paper",
-    imageAlt: "React Native Paper home page with two phones showing its components",
+    name: "Bybull",
+    image: "bybull",
+    imageAlt: "Bybull trading screen with a price chart and an order book",
+    role: "Frontend lead, when it was called Tensfer",
     summary:
-      "Callstack’s Material Design component library. I added hover states for apps that run on the web, and typed the cursor colour option for text inputs.",
-    role: "Open-source contributor",
-    stack: ["React Native", "React Native Web", "TypeScript"],
-    links: [
-      { label: "Hover support", href: "https://github.com/callstack/react-native-paper/pull/3909" },
-      { label: "Cursor colour", href: "https://github.com/callstack/react-native-paper/pull/3896" },
-      { label: "Website", href: "https://reactnativepaper.com/" },
-    ],
+      "An app for trading stocks, gold and crypto. In its Tensfer days I built the Chrome extension, where people managed assets, moved funds and paid from the browser.",
+    href: "https://bybull.ai/",
   },
   {
     name: "Our Haven",
     image: "ourhaven",
     imageAlt: "Our Haven home page with the headline Welcome to the safest place from chores",
-    summary:
-      "An app for ordering food, laundry and home cleaning. I led the frontend and moved the mobile app from Expo to the React Native CLI for better performance and more control over native features.",
     role: "Frontend lead",
-    stack: ["React Native", "React", "Firebase", "GraphQL"],
-    links: [
-      { label: "Website", href: "https://ourhaven.app/" },
-      { label: "App Store", href: "https://apps.apple.com/us/app/our-haven/id1629873945" },
-      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=app.ourhaven.ourhaven" },
-    ],
-  },
-  {
-    name: "Clooza",
-    image: "clooza",
-    imageAlt: "Clooza landing page with the headline Closer to what matters to you",
     summary:
-      "A discovery platform that connects people to events, activities and places. As co-founder I led frontend development on web and mobile from February to October 2025.",
-    role: "Co-founder and software engineer",
-    stack: ["React", "Next.js", "React Native", "Tailwind CSS", "Go"],
-    links: [{ label: "Website", href: "https://clooza.com/" }],
-  },
-  {
-    name: "Tensfer",
-    image: "tensfer",
-    imageAlt: "Tensfer home page with the headline Connect to all your centralized exchanges",
-    summary:
-      "A wallet that connected centralised exchanges with decentralised finance. I built its Chrome extension, where people managed assets, moved funds and paid from the browser.",
-    role: "Frontend lead",
-    stack: ["React", "Next.js", "Chrome extension"],
-    links: [],
+      "An app for ordering food, laundry and home cleaning. I moved the mobile app from Expo to the React Native CLI for better performance and more control over native features.",
+    href: "https://ourhaven.app/",
   },
 ];
 
-export const earlierProjects: Project[] = [
+export type Contribution = { project: string; summary: string; merged: string; href: string };
+
+/** Merged work in other people's libraries. Expensify has its own section. */
+export const contributions: Contribution[] = [
   {
-    name: "Retailar",
-    image: "retailar",
-    imageAlt: "Retailar home page with the headline Source products directly from manufacturers",
-    summary: "Retail and merchant web apps that let shops buy stock directly from manufacturers.",
-    role: "Lead frontend engineer",
-    stack: ["React", "GSAP", "Three.js"],
-    links: [],
+    project: "React Navigation",
+    summary:
+      "Added animation to bottom tabs. Tab animations went on to be one of the highlights of React Navigation 7.",
+    merged: "Aug 2023",
+    href: "https://github.com/react-navigation/react-navigation/pull/11323",
   },
   {
-    name: "KuBitX",
-    image: "kubitx",
-    imageAlt: "KuBitX home page with the headline Send money across Africa in seconds",
-    summary: "The frontend of a cryptocurrency exchange wallet for sending money across Africa.",
-    role: "Frontend developer",
-    stack: ["React"],
-    links: [],
+    project: "React Native Paper",
+    summary: "Added hover states, so its components respond to a mouse on the web.",
+    merged: "Oct 2023",
+    href: "https://github.com/callstack/react-native-paper/pull/3909",
+  },
+  {
+    project: "React Native Paper",
+    summary: "Added support for the cursor colour option in text inputs.",
+    merged: "Jun 2023",
+    href: "https://github.com/callstack/react-native-paper/pull/3896",
   },
 ];

@@ -12,10 +12,6 @@ export default function NotFound() {
           The link may be old. Go to the{" "}
           <Link href="/" className="link font-semibold">
             home page
-          </Link>{" "}
-          or see{" "}
-          <Link href="/projects" className="link font-semibold">
-            my projects
           </Link>
           .
         </p>

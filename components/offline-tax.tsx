@@ -140,7 +140,7 @@ function TaxDemo() {
 export function OfflineTax() {
   return (
     <section aria-labelledby="offline-tax" className="band">
-      <div className="shell grid items-start gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.1fr]">
+      <div className="shell grid items-start gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.25fr]">
         <div>
           <h2 id="offline-tax" className="text-section">
             Making tax work without a signal

@@ -13,8 +13,8 @@
 /* Dark is the default. The reader can switch to light. */
 :root {
   color-scheme: dark;
-  --ground: #101211;
-  --raised: #181b1a;
+  --ground: #0a0b0b;
+  --raised: #131515;
   --ink: #f0efea;
   --muted: #a3a8a4;
   --line: #ffffff24;
@@ -88,9 +88,25 @@
   line-height: 0.98;
 }
 
+/* Sized so that the name fills the width of the page. */
+@utility text-name {
+  margin-left: -0.055em;
+  font-size: min(27.6vw, 22.7rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.8;
+}
+
 @utility text-section {
-  font-size: clamp(2.1rem, 4.6vw, 3.9rem);
+  font-size: clamp(2rem, 3.3vw, 3rem);
   letter-spacing: -0.04em;
+}
+
+@utility text-statement {
+  font-size: clamp(2.1rem, 5vw, 4.5rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
 }
 
 @utility link {
@@ -136,29 +152,9 @@
     background: var(--accent);
   }
 
-  /* The backdrop light follows the pointer, like a lamp in a studio. */
-  .portrait {
-    position: relative;
-    overflow: hidden;
-    background: radial-gradient(
-      circle at calc(58% + var(--light-x, 0) * 45%) calc(34% + var(--light-y, 0) * 30%),
-      #7d827e 0%,
-      #474c49 34%,
-      #1f2321 78%
-    );
-  }
-
-  .portrait::after {
-    position: absolute;
-    inset: 55% 0 0;
-    background: linear-gradient(transparent, #101211d9);
-    content: "";
-    pointer-events: none;
-  }
-
-  /* GrainField sets these while grains stand in for the photograph and the chart. */
-  .portrait-photo {
-    opacity: var(--photo, 1);
+  /* GrainField sets these while grains stand in for the name and the chart. */
+  .grain-name {
+    opacity: var(--name, 1);
   }
 
   .chart-blocks [data-grain-block] {
@@ -210,8 +206,8 @@
     animation: rise 1s calc(var(--step, 0) * 0.09s) cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
-  .portrait-photo {
-    animation: develop 0.5s 1.65s ease-out backwards;
+  .grain-name {
+    animation: develop 0.35s 1.9s ease-out backwards;
   }
 
   .link,
@@ -223,11 +219,6 @@
     .reveal {
       animation: reveal linear both;
       animation-range: entry 0% entry 55%;
-      animation-timeline: view();
-    }
-
-    .shot img {
-      animation: ease-in-frame linear both;
       animation-timeline: view();
     }
 
@@ -252,7 +243,7 @@
   }
 }
 
-/* The photograph develops once the grains have settled. */
+/* The real text appears once the grains have settled. */
 @keyframes develop {
   from {
     opacity: 0;
@@ -263,16 +254,6 @@
   from {
     opacity: 0.15;
     transform: translateY(2.5rem);
-  }
-}
-
-@keyframes ease-in-frame {
-  from {
-    transform: scale(1.1);
-  }
-
-  to {
-    transform: scale(1);
   }
 }
 

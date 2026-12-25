@@ -23,8 +23,10 @@ npm run typecheck
 | --- | --- |
 | Name, email, social links | `lib/site.ts` |
 | Jobs and skills | `lib/experience.ts` |
-| Projects | `lib/projects.ts` |
+| Products and open-source work | `lib/projects.ts` |
 | Expensify pull requests in the chart | `lib/pull-requests.ts` |
 | CV | `public/Etotaziba-Olei-CV.pdf` |
+
+The contact form uses Netlify Forms. Form detection has to be on in the Netlify project, under Forms, and Netlify reads the fields from `public/__forms.html`. Keep that file in step with `components/contact-form.tsx`.
 
 To add an image, put the original in a folder outside the repository and run `node scripts/optimize-images.mjs <folder>`. It writes three WebP sizes to `public/images` and removes camera data such as location. Then use the file name without its extension as the `src` of a `next/image`.
