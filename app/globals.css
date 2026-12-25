@@ -1,52 +1,38 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-paper: var(--paper);
-  --color-paper-deep: var(--paper-deep);
+  --color-ground: var(--ground);
+  --color-raised: var(--raised);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
+  --color-line: var(--line);
   --color-accent: var(--accent);
-  --color-on-accent: var(--on-accent);
-  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-caprasimo), ui-serif, Georgia, serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
 }
 
+/* Dark is the default. The reader can switch to light. */
 :root {
-  color-scheme: light dark;
-  --paper: light-dark(#ffffff, #151d42);
-  --paper-deep: light-dark(#e4f3fb, #0e1433);
-  --ink: light-dark(#1a2148, #f6f1ff);
-  --muted: light-dark(#525a80, #b7bce0);
-  --sky: light-dark(#8fd6ee, #101a3d);
-  --line: light-dark(#1a214826, #ffffff2e);
-  --accent: light-dark(#cf3a17, #ffc84a);
-  --on-accent: light-dark(#ffffff, #1a1440);
-  --spring: linear(
-    0,
-    0.009,
-    0.035 2.1%,
-    0.141 4.4%,
-    0.723 12.9%,
-    0.938 16.7%,
-    1.077 21%,
-    1.149 24.3%,
-    1.163 27%,
-    1.129 32.8%,
-    1.051 39.6%,
-    0.991 46%,
-    0.974 53.8%,
-    0.997 69.8%,
-    1.003 76.9%,
-    1
-  );
+  color-scheme: dark;
+  --ground: #101211;
+  --raised: #181b1a;
+  --ink: #f0efea;
+  --muted: #a3a8a4;
+  --line: #ffffff24;
+  --accent: #e39a74;
+  --chart-second: #8a918d;
+  --chart-third: #e4e2da;
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
+  --ground: #ffffff;
+  --raised: #f3f3f0;
+  --ink: #151816;
+  --muted: #5b615d;
+  --line: #15181629;
+  --accent: #a34d24;
+  --chart-second: #a5aaa6;
+  --chart-third: #3a403c;
 }
 
 @layer base {
@@ -54,12 +40,8 @@
     -webkit-text-size-adjust: 100%;
   }
 
-  html.motion {
-    scroll-behavior: smooth;
-  }
-
   body {
-    background: var(--paper);
+    background: var(--ground);
     color: var(--ink);
     font-size: 1.0625rem;
     line-height: 1.6;
@@ -68,9 +50,9 @@
   h1,
   h2,
   h3 {
-    font-family: var(--font-display);
-    font-weight: 400;
-    line-height: 1.08;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.06;
     text-wrap: balance;
   }
 
@@ -78,28 +60,45 @@
     text-wrap: pretty;
   }
 
+  ::selection {
+    background: var(--accent);
+    color: var(--ground);
+  }
+
   :focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: 3px;
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
   }
 }
 
 @utility shell {
   width: 100%;
-  max-width: 76rem;
+  max-width: 82rem;
   margin-inline: auto;
   padding-inline: clamp(1.25rem, 5vw, 4rem);
 }
 
 @utility band {
-  padding-block: clamp(4rem, 9vw, 7rem);
+  padding-block: clamp(5rem, 11vw, 9.5rem);
+}
+
+@utility text-title {
+  font-size: clamp(2.75rem, 6.6vw, 6rem);
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+@utility text-section {
+  font-size: clamp(2.1rem, 4.6vw, 3.9rem);
+  letter-spacing: -0.04em;
 }
 
 @utility link {
   text-decoration-line: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.25em;
-  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  transition: text-decoration-color 0.2s;
 
   &:hover {
     text-decoration-color: currentColor;
@@ -109,677 +108,176 @@
 @layer components {
   .button {
     display: inline-flex;
-    min-height: 3rem;
+    min-height: 3.25rem;
     align-items: center;
     justify-content: center;
-    border: 2px solid var(--ink);
-    border-radius: 0.9rem 0.7rem 1rem 0.65rem;
-    padding: 0.4rem 1.35rem;
-    font-weight: 650;
-    transition: transform 0.2s;
+    border: 1px solid var(--line);
+    border-radius: 0.25rem;
+    padding: 0.5rem 1.6rem;
+    font-weight: 550;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      color 0.2s;
   }
 
   .button:hover {
-    transform: translateY(-3px) rotate(-1deg);
+    border-color: var(--ink);
   }
 
   .button-solid {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  .button-solid:hover {
     border-color: var(--accent);
     background: var(--accent);
-    color: var(--on-accent);
   }
 
-  /* Header */
-  .site-header {
-    position: fixed;
-    z-index: 30;
-    inset: 0.75rem 0 auto;
-    pointer-events: none;
-  }
-
-  .header-card {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-radius: 1.1rem 0.9rem 1.2rem 0.85rem;
-    background: var(--paper);
-    box-shadow:
-      0 6px 0 #0a103018,
-      0 10px 30px #0a103022;
-    border: 1.5px solid light-dark(transparent, #ffffff2e);
-    pointer-events: auto;
-  }
-
-  .theme-toggle {
-    display: grid;
-    width: 2.75rem;
-    height: 2.75rem;
-    place-items: center;
-    border-radius: 50%;
-    cursor: pointer;
-  }
-
-  .theme-toggle:hover {
-    background: var(--paper-deep);
-  }
-
-  .toggle-sun {
-    display: none;
-  }
-
-  /* The book */
-  .chapter {
+  /* The backdrop light follows the pointer, like a lamp in a studio. */
+  .portrait {
     position: relative;
+    overflow: hidden;
+    background: radial-gradient(
+      circle at calc(58% + var(--light-x, 0) * 45%) calc(34% + var(--light-y, 0) * 30%),
+      #7d827e 0%,
+      #474c49 34%,
+      #1f2321 78%
+    );
   }
 
-  .spread {
-    display: flex;
-    min-height: 100svh;
-    flex-direction: column;
-    overflow: clip;
-    background: var(--paper);
-  }
-
-  .scene {
-    position: relative;
-    min-height: 15rem;
-    flex: 1 1 0;
-    overflow: clip;
-    perspective: 1500px;
-    perspective-origin: 50% 30%;
-  }
-
-  .layer {
+  .portrait::after {
     position: absolute;
-    inset: 0;
-    transform-origin: 50% 100%;
-    pointer-events: none;
-  }
-
-  .layer-art {
-    position: absolute;
-    left: -3%;
-    width: 106%;
-    height: 100%;
-    transform: translateX(calc(var(--lean, 0) * var(--depth, 0) * -1px));
-    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.3, 1);
-  }
-
-  .book-page {
-    position: relative;
-    z-index: 2;
-    flex: none;
-    background: var(--paper);
-    padding-block: 0.5rem clamp(1.25rem, 3.5svh, 2.5rem);
-  }
-
-  .book-edge {
-    position: absolute;
-    bottom: calc(100% - 1px);
-    left: 0;
-    width: 100%;
-    height: clamp(1.25rem, 3.4svh, 2.25rem);
-    fill: var(--paper);
-  }
-
-  /* The fold down the middle of the book */
-  .book-page::after {
-    display: none;
-    position: absolute;
-    inset: 0 auto 0 50%;
-    width: 5rem;
-    background: linear-gradient(90deg, transparent, light-dark(#1a21480f, #00000038) 50%, transparent);
+    inset: 55% 0 0;
+    background: linear-gradient(transparent, #101211d9);
     content: "";
     pointer-events: none;
-    transform: translateX(-50%);
   }
 
-  /* Drawing styles */
-  .paper-shadow {
-    fill: light-dark(#141b4026, #02051c59);
+  /* GrainField sets these while grains stand in for the photograph and the chart. */
+  .portrait-photo {
+    opacity: var(--photo, 1);
   }
 
-  .paper-edge {
-    stroke: light-dark(#ffffff80, #ffffff26);
-    stroke-width: 2.5;
-    stroke-linejoin: round;
+  .chart-blocks [data-grain-block] {
+    opacity: var(--chart, 1);
   }
 
-  .twig,
-  .rib,
-  .rock-line,
-  .string,
-  .coin-mark {
-    fill: none;
-    stroke: light-dark(#1a214833, #ffffff2b);
-    stroke-linecap: round;
-    stroke-width: 4;
-  }
+  /* Pointing at one job quiets the others. */
+  @media (hover: hover) {
+    .focus-list > li {
+      transition: opacity 0.3s;
+    }
 
-  .coin-mark {
-    stroke: light-dark(#ffffff, #8a5a2b);
-    stroke-width: 5;
-  }
-
-  .trail {
-    fill: none;
-    stroke-dasharray: 3 15;
-    stroke-linecap: round;
-    stroke-width: 5;
-  }
-
-  .trail-reveal {
-    fill: none;
-    stroke: #fff;
-    stroke-width: 12;
-  }
-
-  .plane {
-    offset-distance: 100%;
-    offset-rotate: auto;
-  }
-
-  .wheel,
-  .sway,
-  .twinkle {
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-
-  .sway {
-    transform-origin: 45% 90%;
-  }
-
-  .town-window {
-    cursor: pointer;
-    outline: none;
-    pointer-events: auto;
-  }
-
-  .town-glass {
-    fill: light-dark(#24406b, #ffd877);
-    stroke: light-dark(#ffffffb3, #ffffff40);
-    stroke-width: 3;
-  }
-
-  .town-frame {
-    stroke: light-dark(#ffffff80, #8a5a2b80);
-    stroke-width: 2.5;
-  }
-
-  .town-window[data-active] .town-glass {
-    fill: light-dark(#ffe04d, #ffffff);
-    stroke: light-dark(#1a2148, #ffffff);
-    stroke-width: 5;
-  }
-
-  .town-window:focus-visible .town-glass {
-    stroke: light-dark(#1a2148, #ff8a5c);
-    stroke-width: 8;
-  }
-
-  .town-note {
-    position: absolute;
-    z-index: 3;
-    top: 5.75rem;
-    left: 50%;
-    width: max-content;
-    max-width: calc(100% - 2.5rem);
-    border-radius: 0.9rem 0.7rem 1rem 0.65rem;
-    border: 1.5px solid light-dark(transparent, #ffffff2e);
-    background: var(--paper);
-    box-shadow: 0 5px 0 #0a10301c;
-    font-size: 0.9375rem;
-    line-height: 1.35;
-    padding: 0.55rem 1rem;
-    text-align: center;
-    transform: translateX(-50%);
-  }
-
-  .town-note strong,
-  .town-note span {
-    display: block;
-  }
-
-  .town-note span {
-    color: var(--muted);
-  }
-
-  /* Cover */
-  .cover-title {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    justify-content: center;
-    color: light-dark(#ffffff, #ffc84a);
-    font-size: min(24vw, 26svh);
-    line-height: 1;
-    padding-top: calc(5.5rem + 1svh);
-    text-shadow:
-      0.02em 0.025em 0 light-dark(#e8482a, #b0427a),
-      0.045em 0.055em 0 light-dark(#1a214826, #02051c66);
-  }
-
-  .cover-title .gap {
-    width: 0.26em;
-  }
-
-  .cover-title .letter {
-    display: inline-block;
-    transform-origin: 50% 90%;
-  }
-
-  .profile {
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    height: min(70%, 100% - 5rem - min(22vw, 24svh));
-    aspect-ratio: 788 / 1141;
-    transform: translateX(-50%);
-  }
-
-  .figure {
-    position: absolute;
-    inset: 0;
-    cursor: pointer;
-    pointer-events: auto;
-    transform: rotateY(calc(var(--x, 0) * 22deg)) rotateX(calc(var(--y, 0) * -10deg));
-    transform-origin: 50% 100%;
-    transform-style: preserve-3d;
-    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.3, 1);
-  }
-
-  .figure-photo {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-
-  .silhouette {
-    position: absolute;
-    inset: 0;
-    mask: url("/images/cutout-hello-384.webp") center / 100% 100% no-repeat;
-    transition: transform 0.6s var(--spring);
-    transform-origin: 50% 100%;
-  }
-
-  .silhouette-far {
-    background: light-dark(#f7b32b, #7b5cd6);
-    transform: rotate(calc(5deg + var(--x, 0) * -9deg)) scale(1.03);
-  }
-
-  .silhouette-near {
-    background: light-dark(#e8482a, #1fa187);
-    transform: rotate(calc(-4deg + var(--x, 0) * -5deg)) scale(1.02);
-  }
-
-  .figure:hover .silhouette-far,
-  .figure:focus-visible .silhouette-far {
-    transform: rotate(calc(10deg + var(--x, 0) * -9deg)) scale(1.05);
-  }
-
-  .figure:hover .silhouette-near,
-  .figure:focus-visible .silhouette-near {
-    transform: rotate(calc(-9deg + var(--x, 0) * -5deg)) scale(1.04);
-  }
-
-  .speech {
-    position: absolute;
-    right: -10%;
-    bottom: 22%;
-    width: max-content;
-    max-width: 13rem;
-    border-radius: 1.2rem 0.2rem 1.3rem 1.1rem;
-    background: var(--paper);
-    box-shadow: 0 6px 0 #0a103022;
-    font-weight: 650;
-    line-height: 1.3;
-    padding: 0.7rem 1rem;
-    pointer-events: none;
-  }
-
-  .burst {
-    position: absolute;
-    top: 45%;
-    left: 50%;
-    pointer-events: none;
-  }
-
-  .burst i {
-    position: absolute;
-    width: 0.9rem;
-    height: 0.9rem;
-  }
-
-  .lookout {
-    position: absolute;
-    right: 5%;
-    bottom: 2%;
-    width: auto;
-    max-width: none;
-    height: 74%;
-  }
-
-  /* Chapter list */
-  .chapter-list {
-    transition:
-      opacity 0.3s,
-      visibility 0.3s;
-  }
-
-  /* The cover keeps the whole width for the title. */
-  .chapter-list:not(:has([aria-current])):not(:focus-within) {
-    opacity: 0;
-    visibility: hidden;
-  }
-
-  .chapter-list a {
-    display: block;
-    border-radius: 0.6rem;
-    font-size: 0.9375rem;
-    font-weight: 650;
-    line-height: 1.2;
-    padding: 0.5rem 0.7rem;
-    text-align: center;
-  }
-
-  .chapter-list a:hover {
-    background: var(--paper-deep);
-  }
-
-  .chapter-list a[aria-current] {
-    background: var(--accent);
-    color: var(--on-accent);
+    .focus-list:hover > li:not(:hover) {
+      opacity: 0.45;
+    }
   }
 
   .field {
     width: 100%;
-    border: 2px solid var(--ink);
-    border-radius: 0.9rem 0.7rem 1rem 0.65rem;
-    background: var(--paper);
-    font-size: 1rem;
-    font-weight: 400;
-    margin-top: 0.4rem;
-    padding: 0.7rem 1rem;
+    border: 0;
+    border-bottom: 1px solid var(--muted);
+    border-radius: 0;
+    background: transparent;
+    font-size: 1.0625rem;
+    padding: 0.6rem 0;
+  }
+
+  .field:focus {
+    border-color: var(--accent);
+    box-shadow: 0 1px 0 var(--accent);
+    outline: none;
+  }
+
+  .shot {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background: var(--raised);
   }
 }
 
-@media (min-width: 1024px) {
-  .book-page::after {
-    display: block;
+/* Motion. Everything is visible without it, and it is off for readers who prefer less. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 
-  .cover-title {
-    align-items: center;
-    font-size: min(17.5vw, 40svh);
-    padding-top: 0;
-    padding-bottom: 4svh;
+  .rise {
+    animation: rise 1s calc(var(--step, 0) * 0.09s) cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
-  /* Eto stands between the two words */
-  .cover-title .gap {
-    width: 1.32em;
+  .portrait-photo {
+    animation: develop 0.5s 1.65s ease-out backwards;
   }
 
-  .profile {
-    height: 84%;
+  .link,
+  .button {
+    -webkit-tap-highlight-color: transparent;
   }
 
-  .lookout {
-    right: auto;
-    left: 56%;
-  }
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-range: entry 0% entry 55%;
+      animation-timeline: view();
+    }
 
-  .speech {
-    right: auto;
-    bottom: 74%;
-    left: 80%;
-    border-radius: 1.2rem 1.1rem 1.3rem 0.2rem;
+    .shot img {
+      animation: ease-in-frame linear both;
+      animation-timeline: view();
+    }
+
+    /* The line beside the job list fills as the reader moves through it. */
+    .career-line {
+      animation: fill-line linear both;
+      animation-timeline: --career;
+      animation-range: cover 0% cover 100%;
+    }
+
+    .career {
+      view-timeline: --career;
+      view-timeline-inset: 45% 45%;
+    }
   }
 }
 
-/* The sun shows the way back from night, and the moon the way out of day. */
-:root[data-theme="dark"] .toggle-sun,
-:root[data-theme="light"] .toggle-moon {
-  display: block;
-}
-
-:root[data-theme="dark"] .toggle-moon {
-  display: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .toggle-sun {
-    display: block;
-  }
-
-  :root:not([data-theme]) .toggle-moon {
-    display: none;
-  }
-}
-
-/* Everything that moves. The class is left out when the reader prefers reduced motion. */
-.motion {
-  .layer {
-    transition: transform 1.25s var(--spring);
-    transition-delay: calc(0.08s + var(--order, 0) * 0.11s);
-  }
-
-  .spread:not([data-open]) .layer {
-    transform: rotateX(88deg);
-    transition: transform 0.45s ease-in;
-    transition-delay: 0s;
-  }
-
-  /* Folded scenes are not painted, which saves memory on phones. Layers with controls stay reachable. */
-  .spread:not([data-open]) .layer:not(:has(a, button)) {
-    transition:
-      transform 0.45s ease-in,
-      visibility 0s 0.45s;
-    visibility: hidden;
-  }
-
-  .cover-title .letter {
-    transition: transform 1.1s var(--spring);
-    transition-delay: calc(0.35s + var(--letter) * 0.07s);
-  }
-
-  .spread:not([data-open]) .letter {
-    transform: translateY(70%) rotate(18deg) scale(0.4);
-  }
-
-  .speech {
-    animation: pop 0.6s var(--spring) both;
-  }
-
-  .spread:not([data-open]) .speech {
-    animation: none;
-    transform: scale(0);
-  }
-
-  [data-open] .profile .speech {
-    transform-origin: 0 100%;
-  }
-
-  [data-open] .plane {
-    animation: fly 3.4s 0.5s cubic-bezier(0.45, 0.1, 0.3, 1) both;
-  }
-
-  [data-open] .trail-reveal {
-    animation: draw 3.4s 0.5s cubic-bezier(0.45, 0.1, 0.3, 1) both;
-    stroke-dasharray: 1;
-  }
-
-  [data-open] .drift {
-    animation: drift 14s ease-in-out infinite alternate;
-  }
-
-  [data-open] .bob {
-    animation: bob 4.5s ease-in-out infinite alternate;
-  }
-
-  [data-open] .sway {
-    animation: sway 4s ease-in-out infinite alternate;
-  }
-
-  [data-open] .twinkle {
-    animation: twinkle 3.6s ease-in-out infinite alternate;
-  }
-
-  [data-open] .wheel {
-    animation: spin 2.4s linear infinite;
-  }
-
-  [data-open] .big-wheel {
-    animation: spin 40s linear infinite;
-  }
-
-  [data-open] .drive {
-    animation: arrive 2.6s 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-
-  [data-open] .tractor {
-    animation: plough 16s ease-in-out infinite alternate;
-  }
-
-  [data-open] .puff {
-    animation: puff 2s ease-out infinite;
-    transform-box: fill-box;
-    transform-origin: 100% 100%;
-  }
-
-  [data-open] .town-window:not([data-active]) .town-glass {
-    animation: light-up 0.5s calc(1s + var(--window, 0) * 45ms) both;
-  }
-}
-
-/* Each spread stays put while the next page slides over it. Short windows scroll normally. */
-@media (min-height: 580px) {
-  .motion .chapter {
-    height: 225svh;
-  }
-
-  .motion .chapter + .chapter {
-    margin-top: -100svh;
-  }
-
-  .motion .chapter:last-of-type {
-    height: 100svh;
-  }
-
-  .motion .spread {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-    box-shadow: 0 -10px 40px #0a103033;
-  }
-}
-
-/* Phones on their side: give the scene its own height and let the page scroll. */
-@media (max-height: 579px) {
-  .scene {
-    min-height: 24rem;
-  }
-}
-
-@keyframes fly {
-  from {
-    offset-distance: 0%;
-  }
-  to {
-    offset-distance: 100%;
-  }
-}
-
-@keyframes draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes drift {
-  to {
-    transform: translateX(var(--drift));
-  }
-}
-
-@keyframes bob {
-  from {
-    transform: translateY(5px) rotate(-0.6deg);
-  }
-  to {
-    transform: translateY(-7px) rotate(0.6deg);
-  }
-}
-
-@keyframes sway {
-  from {
-    transform: rotate(-2.5deg);
-  }
-  to {
-    transform: rotate(3deg);
-  }
-}
-
-@keyframes twinkle {
-  to {
-    opacity: 0.25;
-  }
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(1turn);
-  }
-}
-
-@keyframes arrive {
-  from {
-    transform: translateX(-1100px);
-  }
-}
-
-@keyframes plough {
-  from {
-    transform: translateX(-70px);
-  }
-  to {
-    transform: translateX(110px);
-  }
-}
-
-@keyframes puff {
+@keyframes rise {
   from {
     opacity: 0;
-    transform: scale(0.4);
+    transform: translateY(1.6rem);
   }
-  40% {
-    opacity: 1;
-  }
-  to {
+}
+
+/* The photograph develops once the grains have settled. */
+@keyframes develop {
+  from {
     opacity: 0;
-    transform: scale(1.3) translate(-8px, -14px);
   }
 }
 
-@keyframes pop {
+@keyframes reveal {
   from {
-    transform: scale(0) rotate(-12deg);
+    opacity: 0.15;
+    transform: translateY(2.5rem);
   }
 }
 
-@keyframes light-up {
+@keyframes ease-in-frame {
   from {
-    fill: light-dark(#ffffff, #1a1f45);
+    transform: scale(1.1);
+  }
+
+  to {
+    transform: scale(1);
   }
 }
 
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
+@keyframes fill-line {
+  from {
+    transform: scaleY(0);
+  }
 }

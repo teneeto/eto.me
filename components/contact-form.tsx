@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { site } from "@/lib/site";
 
-const field = "field";
+const field = "field text-ink";
 
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
@@ -27,20 +27,20 @@ export function ContactForm() {
   }
 
   return (
-    <form action={site.formEndpoint} method="POST" onSubmit={handleSubmit} className="space-y-5">
-      <div className="grid gap-5 sm:grid-cols-2">
-        <label className="block font-semibold">
+    <form action={site.formEndpoint} method="POST" onSubmit={handleSubmit} className="space-y-8">
+      <div className="grid gap-8 sm:grid-cols-2">
+        <label className="block text-[0.9375rem] text-muted">
           Name
           <input name="name" type="text" autoComplete="name" required className={field} />
         </label>
-        <label className="block font-semibold">
+        <label className="block text-[0.9375rem] text-muted">
           Email
           <input name="email" type="email" autoComplete="email" required className={field} />
         </label>
       </div>
-      <label className="block font-semibold">
+      <label className="block text-[0.9375rem] text-muted">
         Message
-        <textarea name="message" rows={6} required className={field} />
+        <textarea name="message" rows={5} required className={field} />
       </label>
       <input name="_gotcha" type="text" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
       <button

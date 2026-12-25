@@ -12,19 +12,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
-const photos = [
-  { src: "eto-stairs", alt: "Eto walking down a staircase under a large glass roof with trees" },
-  { src: "eto-sea", alt: "Eto on a pier, shading his eyes and looking out over a turquoise sea" },
-];
-
 export default function AboutPage() {
   return (
     <>
       <main id="main">
-        <div className="bg-(--sky) pt-20">
-          <div className="shell grid gap-10 pt-10 sm:pt-16 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
-            <div className="lg:pb-20">
-              <h1 className="text-[clamp(2.5rem,6vw,4.75rem)] leading-none">About me</h1>
+        <div>
+          <div className="shell grid items-start gap-x-16 gap-y-12 pt-20 pb-20 sm:pt-28 lg:grid-cols-[1.45fr_1fr] lg:pb-32">
+            <div>
+              <h1 className="text-title">About me</h1>
               <div className="mt-6 max-w-[38rem] space-y-5 text-lg">
                 <p>
                   I’m Etotaziba Olei, but most people call me Eto. I’m a senior software engineer based in
@@ -50,28 +45,25 @@ export default function AboutPage() {
               </ButtonLink>
             </div>
             <Image
-              src="cutout-traveller"
-              alt="Eto in a dark jumper and shorts, hands in pockets, looking into the distance"
-              width={448}
-              height={1396}
+              src="eto-sea"
+              alt="Eto on a pier, shading his eyes and looking out over a turquoise sea"
+              width={1280}
+              height={1707}
               priority
-              sizes="280px"
-              className="mx-auto h-[34rem] w-auto self-end lg:h-[42rem]"
+              sizes="(min-width: 1024px) 460px, 90vw"
+              className="aspect-[4/5] w-full object-cover object-[50%_85%]"
             />
           </div>
         </div>
 
-        <section aria-labelledby="skills" className="band bg-paper-deep">
+        <section aria-labelledby="skills" className="band bg-raised">
           <div className="shell">
-            <h2 id="skills" className="text-[clamp(2rem,4.4vw,3.25rem)]">
+            <h2 id="skills" className="text-section">
               What I work with
             </h2>
-            <dl className="mt-10 border-t border-(--line)">
+            <dl className="mt-10 border-t border-line">
               {skills.map(({ label, items }) => (
-                <div
-                  key={label}
-                  className="grid gap-1 border-b border-(--line) py-5 md:grid-cols-[1fr_2.4fr]"
-                >
+                <div key={label} className="grid gap-1 border-b border-line py-5 md:grid-cols-[1fr_2.4fr]">
                   <dt className="text-muted">{label}</dt>
                   <dd className="text-xl">{items}</dd>
                 </div>
@@ -81,28 +73,14 @@ export default function AboutPage() {
         </section>
 
         <section aria-labelledby="experience" className="shell band">
-          <h2 id="experience" className="text-[clamp(2rem,4.4vw,3.25rem)] mb-10">
-            Where I’ve worked
+          <h2 id="experience" className="text-section mb-10">
+            Experience
           </h2>
           <Experience />
-          <h2 className="mt-16 text-2xl">Education</h2>
+          <h2 className="mt-20 text-[1.75rem]">Education</h2>
           <p className="mt-3 font-semibold">BSc, Computer Science and Informatics</p>
           <p className="text-muted">Federal University Otuoke, Nigeria, 2016 to 2021</p>
         </section>
-
-        <div className="grid sm:grid-cols-2">
-          {photos.map(({ src, alt }) => (
-            <Image
-              key={src}
-              src={src}
-              alt={alt}
-              width={1280}
-              height={1707}
-              sizes="(min-width: 640px) 50vw, 100vw"
-              className="aspect-square w-full object-cover"
-            />
-          ))}
-        </div>
       </main>
     </>
   );

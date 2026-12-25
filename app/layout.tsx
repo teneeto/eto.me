@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Caprasimo, Figtree } from "next/font/google";
+import { Instrument_Sans } from "next/font/google";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const figtree = Figtree({ subsets: ["latin", "latin-ext"], variable: "--font-figtree" });
-const caprasimo = Caprasimo({ subsets: ["latin", "latin-ext"], weight: "400", variable: "--font-caprasimo" });
+const instrument = Instrument_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-instrument" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -22,12 +21,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", creator: "@teneetoe" },
 };
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#8fd6ee" },
-    { media: "(prefers-color-scheme: dark)", color: "#101a3d" },
-  ],
-};
+export const viewport: Viewport = { themeColor: "#101211" };
 
 const person = {
   "@context": "https://schema.org",
@@ -42,24 +36,19 @@ const person = {
   sameAs: site.social.map(({ href }) => href),
 };
 
-/** Runs before the first paint, so the page never flashes the wrong theme or an unfolded scene. */
-const setup = `(function(d){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("motion")})(document.documentElement)`;
+/** Runs before the first paint, so a reader who chose light never sees a dark flash. */
+const setup = `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${figtree.variable} ${caprasimo.variable}`}
-      data-scroll-behavior="smooth"
-      suppressHydrationWarning
-    >
+    <html lang="en" className={instrument.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: setup }} />
       </head>
       <body className="font-sans antialiased">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-40 focus:bg-accent focus:px-4 focus:py-3 focus:text-on-accent"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-40 focus:bg-accent focus:px-4 focus:py-3 focus:text-ground"
         >
           Skip to content
         </a>
