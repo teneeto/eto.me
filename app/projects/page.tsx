@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Header } from "@/components/header";
 import { ProjectRow } from "@/components/project-row";
 import { earlierProjects, expensify, projects } from "@/lib/projects";
 
@@ -14,11 +13,8 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <>
-      <div className="bg-orange">
-        <Header current="/projects" />
-      </div>
       <main id="main">
-        <div className="bg-orange">
+        <div className="bg-(--sky) pt-20">
           <div className="shell pt-10 pb-14 sm:pt-16 sm:pb-20">
             <h1 className="text-[clamp(2.5rem,6vw,4.75rem)] leading-none">Projects</h1>
             <p className="mt-5 max-w-[40rem] text-xl leading-normal">
@@ -35,7 +31,7 @@ export default function ProjectsPage() {
         </div>
 
         <section aria-labelledby="earlier" className="shell pb-[clamp(4rem,9vw,7.5rem)]">
-          <h2 id="earlier" className="text-section">
+          <h2 id="earlier" className="text-[clamp(2rem,4.4vw,3.25rem)]">
             Earlier work
           </h2>
           <div className="mt-10 grid gap-12 sm:grid-cols-2">
@@ -47,7 +43,7 @@ export default function ProjectsPage() {
                   width={846}
                   height={554}
                   sizes="(min-width: 1248px) 540px, (min-width: 640px) 45vw, 90vw"
-                  className="h-auto w-full border border-aubergine/15"
+                  className="h-auto w-full rounded-2xl border-2 border-(--line)"
                 />
                 <h3 className="mt-5 text-2xl">{project.name}</h3>
                 <p className="mt-1 text-muted">{project.role}</p>

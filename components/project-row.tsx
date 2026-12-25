@@ -11,7 +11,7 @@ export function ProjectRow({ project }: { project: Project }) {
         width={1280}
         height={726}
         sizes="(min-width: 1248px) 620px, (min-width: 768px) 52vw, 90vw"
-        className="h-auto w-full border border-aubergine/15"
+        className="h-auto w-full rounded-2xl border-2 border-(--line)"
       />
       <div>
         <h3 className="text-[1.75rem]">{project.name}</h3>
