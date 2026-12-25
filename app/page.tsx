@@ -3,15 +3,16 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { CopyEmail } from "@/components/copy-email";
 import { EntryList } from "@/components/entry-list";
+import { PullRequestChart } from "@/components/pull-request-chart";
 import { jobs } from "@/lib/experience";
 import { openSource, products } from "@/lib/projects";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function Section({ id, title, children }: { id?: string; title: string; children: ReactNode }) {
   return (
-    <section className="mt-16">
+    <section id={id} className="mt-16 scroll-mt-8">
       <h2 className="mb-5 text-lg font-semibold">{title}</h2>
       {children}
     </section>
@@ -20,7 +21,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 
 export default function HomePage() {
   return (
-    <main id="main">
+    <main id="main" className="pt-14 sm:pt-20">
       <Image
         src="eto"
         alt="Eto smiling, in glasses and a striped polo shirt"
@@ -58,8 +59,9 @@ export default function HomePage() {
         ))}
       </ul>
 
-      <Section title="Open source">
+      <Section id="work" title="Open source">
         <EntryList entries={openSource} />
+        <PullRequestChart />
       </Section>
 
       <Section title="Products">
@@ -73,7 +75,7 @@ export default function HomePage() {
         </p>
       </Section>
 
-      <Section title="Experience">
+      <Section id="experience" title="Experience">
         <ol className="space-y-7">
           {jobs.map(({ company, title, start, end, points }) => (
             <li key={company}>
@@ -94,7 +96,7 @@ export default function HomePage() {
         </ol>
       </Section>
 
-      <Section title="Get in touch">
+      <Section id="contact" title="Get in touch">
         <p>Write to me about a role, a project or a talk.</p>
         <CopyEmail />
       </Section>

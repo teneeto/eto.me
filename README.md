@@ -24,6 +24,7 @@ npm run typecheck
 | Name, email, social links | `lib/site.ts` |
 | Jobs | `lib/experience.ts` |
 | Products and open-source work | `lib/projects.ts` |
+| Expensify pull requests in the chart | `lib/pull-requests.ts` |
 | CV | `public/Etotaziba-Olei-CV.pdf` |
 
 To add an image, put the original in a folder outside the repository and run `node scripts/optimize-images.mjs <folder>`. It writes a small WebP file to `public/images` and removes camera data such as location. Then use the file name without its extension as the `src` of a `next/image`.

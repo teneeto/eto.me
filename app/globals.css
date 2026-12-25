@@ -12,11 +12,13 @@
 /* Dark is the default. The reader can switch to light. */
 :root {
   color-scheme: dark;
-  --ground: #101211;
+  --ground: #1d1f20;
   --ink: #f0efea;
-  --muted: #a3a8a4;
+  --muted: #abb0ad;
   --line: #ffffff24;
   --accent: #e39a74;
+  --chart-second: #868e8a;
+  --chart-third: #dedcd4;
 }
 
 :root[data-theme="light"] {
@@ -26,6 +28,8 @@
   --muted: #5b615d;
   --line: #15181629;
   --accent: #a34d24;
+  --chart-second: #a5aaa6;
+  --chart-third: #3a403c;
 }
 
 @layer base {

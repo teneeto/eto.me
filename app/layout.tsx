@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans } from "next/font/google";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { Header } from "@/components/header";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#101211" };
+export const viewport: Viewport = { themeColor: "#1d1f20" };
 
 const person = {
   "@context": "https://schema.org",
@@ -50,10 +50,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <div className="relative mx-auto max-w-[38rem] px-5 py-16 sm:py-24">
-          <div className="absolute top-16 right-5 sm:top-24">
-            <ThemeToggle />
-          </div>
+        <div className="mx-auto max-w-[47rem] px-5 pt-6 pb-16 sm:pt-10 sm:pb-24">
+          <Header />
           {children}
           <footer className="mt-20 text-sm text-muted">
             © {new Date().getFullYear()} {site.fullName}
