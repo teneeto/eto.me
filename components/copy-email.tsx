@@ -17,22 +17,16 @@ export function CopyEmail() {
   }
 
   return (
-    <div>
-      <a
-        href={`mailto:${site.email}`}
-        className="link inline-block py-1 text-[clamp(1.2rem,2.9vw,2.25rem)] font-medium tracking-tight break-all"
-      >
+    <p className="flex flex-wrap items-center gap-x-4">
+      <a href={`mailto:${site.email}`} className="link py-2">
         {site.email}
       </a>
-      <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-        <a href={`mailto:${site.email}`} className="button button-solid">
-          Write an email
-        </a>
-        <button type="button" onClick={copy} className="button cursor-pointer">
-          Copy address
-        </button>
-        <span role="status">{status}</span>
-      </div>
-    </div>
+      <button type="button" onClick={copy} className="cursor-pointer py-2 text-muted hover:text-ink">
+        Copy
+      </button>
+      <span role="status" className="text-muted">
+        {status}
+      </span>
+    </p>
   );
 }

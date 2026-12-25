@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans } from "next/font/google";
-import { Footer } from "@/components/footer";
-import { Header } from "@/components/header";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -21,7 +20,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#0a0b0b" };
+export const viewport: Viewport = { themeColor: "#101211" };
 
 const person = {
   "@context": "https://schema.org",
@@ -40,7 +39,7 @@ const setup = `try{if(localStorage.getItem("theme")==="light")document.documentE
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={instrument.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={instrument.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: setup }} />
       </head>
@@ -51,9 +50,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <Header />
-        {children}
-        <Footer />
+        <div className="relative mx-auto max-w-[38rem] px-5 py-16 sm:py-24">
+          <div className="absolute top-16 right-5 sm:top-24">
+            <ThemeToggle />
+          </div>
+          {children}
+          <footer className="mt-20 text-sm text-muted">
+            © {new Date().getFullYear()} {site.fullName}
+          </footer>
+        </div>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       </body>
     </html>

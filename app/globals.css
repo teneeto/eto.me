@@ -2,7 +2,6 @@
 
 @theme inline {
   --color-ground: var(--ground);
-  --color-raised: var(--raised);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
@@ -13,26 +12,20 @@
 /* Dark is the default. The reader can switch to light. */
 :root {
   color-scheme: dark;
-  --ground: #0a0b0b;
-  --raised: #131515;
+  --ground: #101211;
   --ink: #f0efea;
   --muted: #a3a8a4;
   --line: #ffffff24;
   --accent: #e39a74;
-  --chart-second: #8a918d;
-  --chart-third: #e4e2da;
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
   --ground: #ffffff;
-  --raised: #f3f3f0;
   --ink: #151816;
   --muted: #5b615d;
   --line: #15181629;
   --accent: #a34d24;
-  --chart-second: #a5aaa6;
-  --chart-third: #3a403c;
 }
 
 @layer base {
@@ -43,20 +36,16 @@
   body {
     background: var(--ground);
     color: var(--ink);
-    font-size: 1.0625rem;
     line-height: 1.6;
   }
 
   h1,
-  h2,
-  h3 {
-    font-weight: 500;
-    letter-spacing: -0.03em;
-    line-height: 1.06;
-    text-wrap: balance;
+  h2 {
+    letter-spacing: -0.015em;
   }
 
-  p {
+  p,
+  a {
     text-wrap: pretty;
   }
 
@@ -71,44 +60,6 @@
   }
 }
 
-@utility shell {
-  width: 100%;
-  max-width: 82rem;
-  margin-inline: auto;
-  padding-inline: clamp(1.25rem, 5vw, 4rem);
-}
-
-@utility band {
-  padding-block: clamp(5rem, 11vw, 9.5rem);
-}
-
-@utility text-title {
-  font-size: clamp(2.75rem, 6.6vw, 6rem);
-  letter-spacing: -0.045em;
-  line-height: 0.98;
-}
-
-/* Sized so that the name fills the width of the page. */
-@utility text-name {
-  margin-left: -0.055em;
-  font-size: min(27.6vw, 22.7rem);
-  font-weight: 600;
-  letter-spacing: -0.045em;
-  line-height: 0.8;
-}
-
-@utility text-section {
-  font-size: clamp(2rem, 3.3vw, 3rem);
-  letter-spacing: -0.04em;
-}
-
-@utility text-statement {
-  font-size: clamp(2.1rem, 5vw, 4.5rem);
-  font-weight: 500;
-  letter-spacing: -0.045em;
-  line-height: 1.04;
-}
-
 @utility link {
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
@@ -117,148 +68,6 @@
   transition: text-decoration-color 0.2s;
 
   &:hover {
-    text-decoration-color: currentColor;
-  }
-}
-
-@layer components {
-  .button {
-    display: inline-flex;
-    min-height: 3.25rem;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid var(--line);
-    border-radius: 0.25rem;
-    padding: 0.5rem 1.6rem;
-    font-weight: 550;
-    transition:
-      background-color 0.2s,
-      border-color 0.2s,
-      color 0.2s;
-  }
-
-  .button:hover {
-    border-color: var(--ink);
-  }
-
-  .button-solid {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--ground);
-  }
-
-  .button-solid:hover {
-    border-color: var(--accent);
-    background: var(--accent);
-  }
-
-  /* GrainField sets these while grains stand in for the name and the chart. */
-  .grain-name {
-    opacity: var(--name, 1);
-  }
-
-  .chart-blocks [data-grain-block] {
-    opacity: var(--chart, 1);
-  }
-
-  /* Pointing at one job quiets the others. */
-  @media (hover: hover) {
-    .focus-list > li {
-      transition: opacity 0.3s;
-    }
-
-    .focus-list:has(> li:hover) > li:not(:hover) {
-      opacity: 0.45;
-    }
-  }
-
-  .field {
-    width: 100%;
-    border: 0;
-    border-bottom: 1px solid var(--muted);
-    border-radius: 0;
-    background: transparent;
-    font-size: 1.0625rem;
-    padding: 0.6rem 0;
-  }
-
-  .field:focus {
-    border-color: var(--accent);
-    box-shadow: 0 1px 0 var(--accent);
-    outline: none;
-  }
-
-  .shot {
-    overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: 0.5rem;
-    background: var(--raised);
-  }
-}
-
-/* Motion. Everything is visible without it, and it is off for readers who prefer less. */
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-
-  .rise {
-    animation: rise 1s calc(var(--step, 0) * 0.09s) cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-
-  .grain-name {
-    animation: develop 0.35s 1.9s ease-out backwards;
-  }
-
-  .link,
-  .button {
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: reveal linear both;
-      animation-range: entry 0% entry 55%;
-      animation-timeline: view();
-    }
-
-    /* The line beside the job list fills as the reader moves through it. */
-    .career-line {
-      animation: fill-line linear both;
-      animation-timeline: --career;
-      animation-range: cover 0% cover 100%;
-    }
-
-    .career {
-      view-timeline: --career;
-      view-timeline-inset: 45% 45%;
-    }
-  }
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(1.6rem);
-  }
-}
-
-/* The real text appears once the grains have settled. */
-@keyframes develop {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes reveal {
-  from {
-    opacity: 0.15;
-    transform: translateY(2.5rem);
-  }
-}
-
-@keyframes fill-line {
-  from {
-    transform: scaleY(0);
+    text-decoration-color: var(--accent);
   }
 }
