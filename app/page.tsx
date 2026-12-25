@@ -1,119 +1,213 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties, ReactNode } from "react";
 import { ButtonLink } from "@/components/button-link";
 import { ContactForm } from "@/components/contact-form";
-import { Experience } from "@/components/experience";
-import { Header } from "@/components/header";
-import { ProjectLinks } from "@/components/project-links";
-import { ProjectRow } from "@/components/project-row";
-import { PullRequestChart } from "@/components/pull-request-chart";
-import { expensify, projects } from "@/lib/projects";
-import { pullRequests } from "@/lib/pull-requests";
+import { Chapter } from "@/components/story/chapter";
+import { Profile } from "@/components/story/profile";
+import {
+  CityScene,
+  CoverBack,
+  CoverFront,
+  FestivalScene,
+  FieldsScene,
+  IslandScene,
+  MarketScene,
+  SeaBack,
+  SeaFront,
+} from "@/components/story/scenes";
+import { StoryMotion } from "@/components/story/story-motion";
+import { TownScene } from "@/components/story/town-scene";
 import { site } from "@/lib/site";
+import { story } from "@/lib/story";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-const featured = projects.filter(({ name }) => ["React Navigation", "Our Haven", "Clooza"].includes(name));
+const scenes: Record<string, ReactNode> = {
+  seychelles: <IslandScene />,
+  lagos: <MarketScene />,
+  budapest: <FieldsScene />,
+  wroclaw: <TownScene />,
+  clooza: <FestivalScene />,
+  today: <CityScene />,
+};
+
+function CoverTitle() {
+  return (
+    <div className="layer" style={{ "--order": 2 } as CSSProperties}>
+      <h1 id="cover-title" aria-label="Eto Olei" className="cover-title">
+        {[..."Eto Olei"].map((letter, index) =>
+          letter === " " ? (
+            <span key={index} className="gap" />
+          ) : (
+            <span key={index} aria-hidden className="letter" style={{ "--letter": index } as CSSProperties}>
+              {letter}
+            </span>
+          ),
+        )}
+      </h1>
+    </div>
+  );
+}
 
 export default function HomePage() {
   return (
-    <>
-      <div className="bg-orange">
-        <Header />
-      </div>
-      <main id="main">
-        <div className="bg-orange">
-          <div className="shell grid gap-10 pt-6 lg:min-h-[38rem] lg:grid-cols-[1.35fr_1fr] lg:gap-16">
-            <div className="self-center lg:pb-20">
-              <h1 className="text-[clamp(2.5rem,6vw,4.75rem)] leading-none">
-                I build mobile and web apps with React Native and React
-              </h1>
-              <p className="mt-6 max-w-[36rem] text-xl leading-normal">
-                I’m Eto, a senior software engineer in Abuja, Nigeria. In more than 8 years I’ve worked on
-                expense software, precision farming tools and a crypto wallet. Today I build enterprise HR
-                apps at SeamlessHR.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <ButtonLink href="#contact">Get in touch</ButtonLink>
-                <ButtonLink href={site.cv} variant="outline">
-                  Read my CV
-                </ButtonLink>
+    <main id="main">
+      <StoryMotion />
+
+      <div>
+        <Chapter
+          id="cover"
+          labelledBy="cover-title"
+          sky={["#8fd6ee", "#101a3d"]}
+          scene={
+            <>
+              <CoverBack />
+              <CoverTitle />
+              <div className="layer" style={{ "--order": 3 } as CSSProperties}>
+                <Profile />
               </div>
-            </div>
-            <Image
-              src="eto-portrait"
-              alt="Eto smiling in a black and cream striped polo shirt, in front of two framed prints"
-              width={1280}
-              height={1707}
-              priority
-              sizes="(min-width: 1024px) 460px, 90vw"
-              className="aspect-[4/5] w-full self-end object-cover object-[35%_80%] sm:max-lg:aspect-[3/2] sm:max-lg:object-[35%_55%]"
-            />
-          </div>
-        </div>
-
-        <section aria-labelledby="expensify" className="band bg-aubergine text-paper">
-          <div className="shell">
-            <div className="grid gap-8 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
-              <div>
-                <h2 id="expensify" className="text-section">
-                  {pullRequests.length} pull requests merged into Expensify
-                </h2>
-                <p className="mt-6 max-w-[36rem]">{expensify.summary}</p>
-                <p className="mt-4 max-w-[36rem] text-lilac">
-                  The app is open source, so you can read the code. Each block is one pull request.
-                </p>
-                <div className="mt-4">
-                  <ProjectLinks project={expensify} />
-                </div>
-              </div>
-              <PullRequestChart />
-            </div>
-          </div>
-        </section>
-
-        <section aria-labelledby="projects" className="band">
-          <div className="shell">
-            <h2 id="projects" className="text-section">
-              Other things I’ve worked on
-            </h2>
-            <div className="mt-12 space-y-16 md:space-y-24">
-              {featured.map((project) => (
-                <ProjectRow key={project.name} project={project} />
-              ))}
-            </div>
-            <Link href="/projects" className="link mt-14 inline-block py-2 text-xl font-semibold">
-              See all projects
-            </Link>
-          </div>
-        </section>
-
-        <section aria-labelledby="experience" className="shell pb-[clamp(4rem,9vw,7.5rem)]">
-          <h2 id="experience" className="text-section mb-10">
-            Where I’ve worked
-          </h2>
-          <Experience />
-        </section>
-
-        <section id="contact" aria-labelledby="contact-title" className="band bg-orange">
-          <div className="shell grid gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
+              <CoverFront />
+            </>
+          }
+        >
+          <div className="grid items-center gap-x-16 gap-y-4 lg:grid-cols-2">
             <div>
-              <h2 id="contact-title" className="text-section">
-                Send me a message
-              </h2>
-              <p className="mt-6 max-w-[32rem]">
-                Write to me about a role, a project, a talk or an open-source idea. You can also email me
-                directly.
+              <p className="font-display text-[clamp(1.5rem,2.6vw,2.1rem)] leading-tight">
+                Senior React Native and React engineer
               </p>
-              <a href={`mailto:${site.email}`} className="link mt-4 inline-block py-2 text-lg font-semibold">
-                {site.email}
-              </a>
+              <p className="mt-2 max-w-[34rem]">
+                I live in Abuja, Nigeria. This is the story of the apps I’ve helped build, told in six short
+                chapters.
+              </p>
             </div>
-            <ContactForm />
+            <div className="flex flex-wrap gap-3 lg:justify-end">
+              <ButtonLink href={`#${story[0].id}`}>Start the story</ButtonLink>
+              <ButtonLink href={site.cv} variant="outline">
+                Read my CV
+              </ButtonLink>
+            </div>
           </div>
-        </section>
-      </main>
-    </>
+        </Chapter>
+
+        {story.map((chapter, index) => (
+          <Chapter
+            key={chapter.id}
+            id={chapter.id}
+            labelledBy={`${chapter.id}-title`}
+            sky={chapter.sky}
+            scene={scenes[chapter.id]}
+          >
+            <div className="grid gap-x-16 gap-y-3 lg:grid-cols-2">
+              <div>
+                <p className="font-semibold text-accent">
+                  Chapter {index + 1}, {chapter.year === "Now" ? "today" : chapter.year}
+                </p>
+                <h2 id={`${chapter.id}-title`} className="mt-1 text-[clamp(1.75rem,3.6vw,3rem)]">
+                  {chapter.title}
+                </h2>
+              </div>
+              <div>
+                <p className="font-semibold">
+                  {chapter.role}
+                  <span className="block font-normal text-muted">{chapter.company}</span>
+                </p>
+                <p className="mt-2 max-w-[36rem]">{chapter.text}</p>
+                {chapter.links.map(({ label, href }) => (
+                  <a key={href} href={href} className="link mt-1 inline-block py-1.5 font-semibold">
+                    {label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </Chapter>
+        ))}
+
+        <Chapter
+          id="ending"
+          labelledBy="ending-title"
+          sky={["#ffd9a8", "#0d1f45"]}
+          scene={
+            <>
+              <SeaBack />
+              <div className="layer" style={{ "--order": 3 } as CSSProperties}>
+                <Image
+                  src="cutout-lookout"
+                  alt="Eto in a white T-shirt, shading his eyes and looking out to sea"
+                  width={448}
+                  height={984}
+                  sizes="280px"
+                  className="lookout"
+                />
+              </div>
+              <SeaFront />
+            </>
+          }
+        >
+          <div className="grid items-center gap-x-16 gap-y-4 lg:grid-cols-2">
+            <div>
+              <h2 id="ending-title" className="text-[clamp(1.75rem,3.6vw,3rem)]">
+                The next page is blank
+              </h2>
+              <p className="mt-2 max-w-[34rem]">
+                If you have a role, a project or a talk in mind, we could write it together.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 lg:justify-end">
+              <ButtonLink href="#contact">Write to me</ButtonLink>
+              <ButtonLink href={site.cv} variant="outline">
+                Read my CV
+              </ButtonLink>
+            </div>
+          </div>
+        </Chapter>
+      </div>
+
+      <nav
+        aria-label="Chapters"
+        className="chapter-list fixed top-1/2 right-3 z-20 -translate-y-1/2 max-xl:hidden"
+      >
+        <ol className="rounded-2xl bg-paper p-1.5 shadow-lg">
+          {story.map(({ id, year, title }) => (
+            <li key={id}>
+              <a href={`#${id}`} data-chapter-link={id} aria-label={`${year}: ${title}`}>
+                {year}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <section
+        id="contact"
+        aria-labelledby="contact-title"
+        className="band relative z-[1] scroll-mt-10 bg-paper-deep"
+      >
+        <div className="shell grid gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
+          <div>
+            <h2 id="contact-title" className="text-[clamp(2rem,4.4vw,3.25rem)]">
+              Write to me
+            </h2>
+            <p className="mt-5 max-w-[32rem]">Send a message here, or email me directly.</p>
+            <a href={`mailto:${site.email}`} className="link mt-3 inline-block py-2 text-lg font-semibold">
+              {site.email}
+            </a>
+            <p className="mt-6">
+              In a hurry? See{" "}
+              <Link href="/projects" className="link font-semibold">
+                my projects
+              </Link>{" "}
+              or{" "}
+              <Link href="/about" className="link font-semibold">
+                my full job history
+              </Link>
+              .
+            </p>
+          </div>
+          <ContactForm />
+        </div>
+      </section>
+    </main>
   );
 }

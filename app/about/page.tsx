@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ButtonLink } from "@/components/button-link";
 import { Experience } from "@/components/experience";
-import { Header } from "@/components/header";
 import { skills } from "@/lib/experience";
 import { site } from "@/lib/site";
 
@@ -15,17 +14,14 @@ export const metadata: Metadata = {
 
 const photos = [
   { src: "eto-stairs", alt: "Eto walking down a staircase under a large glass roof with trees" },
-  { src: "eto-coast", alt: "Eto on a coastal road, looking out over green hills and the sea" },
+  { src: "eto-sea", alt: "Eto on a pier, shading his eyes and looking out over a turquoise sea" },
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <div className="bg-orange">
-        <Header current="/about" />
-      </div>
       <main id="main">
-        <div className="bg-orange">
+        <div className="bg-(--sky) pt-20">
           <div className="shell grid gap-10 pt-10 sm:pt-16 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
             <div className="lg:pb-20">
               <h1 className="text-[clamp(2.5rem,6vw,4.75rem)] leading-none">About me</h1>
@@ -54,29 +50,29 @@ export default function AboutPage() {
               </ButtonLink>
             </div>
             <Image
-              src="eto-sea"
-              alt="Eto in a white T-shirt, shading his eyes and looking out over a turquoise sea"
-              width={1280}
-              height={1707}
+              src="cutout-traveller"
+              alt="Eto in a dark jumper and shorts, hands in pockets, looking into the distance"
+              width={448}
+              height={1396}
               priority
-              sizes="(min-width: 1024px) 460px, 90vw"
-              className="aspect-[4/5] w-full self-end object-cover object-[50%_85%]"
+              sizes="280px"
+              className="mx-auto h-[34rem] w-auto self-end lg:h-[42rem]"
             />
           </div>
         </div>
 
-        <section aria-labelledby="skills" className="band bg-aubergine text-paper">
+        <section aria-labelledby="skills" className="band bg-paper-deep">
           <div className="shell">
-            <h2 id="skills" className="text-section">
+            <h2 id="skills" className="text-[clamp(2rem,4.4vw,3.25rem)]">
               What I work with
             </h2>
-            <dl className="mt-10 border-t border-lilac/40">
+            <dl className="mt-10 border-t border-(--line)">
               {skills.map(({ label, items }) => (
                 <div
                   key={label}
-                  className="grid gap-1 border-b border-lilac/40 py-5 md:grid-cols-[1fr_2.4fr]"
+                  className="grid gap-1 border-b border-(--line) py-5 md:grid-cols-[1fr_2.4fr]"
                 >
-                  <dt className="text-lilac">{label}</dt>
+                  <dt className="text-muted">{label}</dt>
                   <dd className="text-xl">{items}</dd>
                 </div>
               ))}
@@ -85,7 +81,7 @@ export default function AboutPage() {
         </section>
 
         <section aria-labelledby="experience" className="shell band">
-          <h2 id="experience" className="text-section mb-10">
+          <h2 id="experience" className="text-[clamp(2rem,4.4vw,3.25rem)] mb-10">
             Where I’ve worked
           </h2>
           <Experience />

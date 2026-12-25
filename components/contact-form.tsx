@@ -3,8 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { site } from "@/lib/site";
 
-const field =
-  "mt-2 w-full border-2 border-aubergine bg-paper px-4 py-3 text-base focus-visible:outline-offset-0";
+const field = "field";
 
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
@@ -47,7 +46,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="min-h-13 cursor-pointer bg-aubergine px-8 font-semibold text-paper transition-colors hover:bg-plum disabled:cursor-wait"
+        className="button button-solid cursor-pointer disabled:cursor-wait"
       >
         {status === "sending" ? "Sending" : "Send message"}
       </button>

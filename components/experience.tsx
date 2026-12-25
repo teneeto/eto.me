@@ -2,11 +2,11 @@ import { jobs } from "@/lib/experience";
 
 export function Experience() {
   return (
-    <ol className="border-t-2 border-aubergine">
+    <ol className="border-t-2 border-ink">
       {jobs.map((job) => (
         <li
           key={job.company}
-          className="grid gap-x-10 gap-y-3 border-b border-aubergine/20 py-8 md:grid-cols-[1fr_1.6fr] md:py-10"
+          className="grid gap-x-10 gap-y-3 border-b border-(--line) py-8 md:grid-cols-[1fr_1.6fr] md:py-10"
         >
           <div>
             <h3 className="text-2xl">{job.company}</h3>
