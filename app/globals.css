@@ -167,7 +167,7 @@
       transition: opacity 0.3s;
     }
 
-    .focus-list:hover > li:not(:hover) {
+    .focus-list:has(> li:hover) > li:not(:hover) {
       opacity: 0.45;
     }
   }
