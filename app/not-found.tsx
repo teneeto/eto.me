@@ -5,21 +5,15 @@ export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
-    <div className="min-h-[80vh] bg-(--sky) pt-20">
-      <main id="main" className="shell py-20">
-        <h1 className="text-[clamp(2.5rem,6vw,4.75rem)] leading-none">This page doesn’t exist</h1>
-        <p className="mt-6 text-xl">
-          The link may be old. Go to the{" "}
-          <Link href="/" className="link font-semibold">
-            home page
-          </Link>{" "}
-          or see{" "}
-          <Link href="/projects" className="link font-semibold">
-            my projects
-          </Link>
-          .
-        </p>
-      </main>
-    </div>
+    <main id="main" className="pt-14 sm:pt-20">
+      <h1 className="text-2xl font-semibold">This page doesn’t exist</h1>
+      <p className="mt-4">
+        The link may be old. Go to the{" "}
+        <Link href="/" className="link">
+          home page
+        </Link>
+        .
+      </p>
+    </main>
   );
 }

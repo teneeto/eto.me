@@ -36,7 +36,6 @@ export const jobs: Job[] = [
     end: "Jan 2025",
     points: [
       "I shipped accounting and tax features for Expensify, and worked on FATMAP, a 3D mapping app for the outdoors, with Realm and Mapbox.",
-      "I gave workshops on React, data persistence and performance, including sessions for Amazon, General Motors and AutoZone.",
     ],
   },
   {
@@ -68,12 +67,4 @@ export const jobs: Job[] = [
     end: "Feb 2019",
     points: ["I built and maintained the frontend of a cryptocurrency exchange wallet in React."],
   },
-];
-
-export const skills: { label: string; items: string }[] = [
-  { label: "Mobile", items: "React Native, Expo, Kotlin, Swift" },
-  { label: "Web", items: "React, Next.js, TypeScript, JavaScript, Tailwind CSS, Storybook" },
-  { label: "State and data", items: "Redux, Zustand, React Query, Realm, REST, GraphQL" },
-  { label: "Testing", items: "Jest, React Native Testing Library, AI-assisted end-to-end testing" },
-  { label: "Build and delivery", items: "Metro, Re.Pack, GitHub Actions, Azure DevOps" },
 ];

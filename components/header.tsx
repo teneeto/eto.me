@@ -1,60 +1,31 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { site } from "@/lib/site";
 import { ThemeToggle } from "./theme-toggle";
 
-const pages = [
-  { label: "Projects", href: "/projects" },
-  { label: "About", href: "/about" },
-] as const;
-
-const item =
-  "block px-1.5 py-2.5 font-semibold underline-offset-[0.35em] decoration-2 hover:underline max-[400px]:px-1 max-[400px]:text-[0.9375rem] sm:px-3";
+const links = [
+  { label: "Work", href: "/#work" },
+  { label: "Experience", href: "/#experience" },
+  { label: "CV", href: site.cv },
+  { label: "Contact", href: "/#contact" },
+];
 
 export function Header() {
-  const pathname = usePathname();
-
   return (
-    <header className="site-header">
-      <div className="mx-auto max-w-[76rem] px-3 sm:px-6">
-        <div className="header-card py-1 pr-1.5 pl-3.5 sm:pl-5">
-          <Link
-            href="/"
-            aria-label="Eto Olei, home"
-            className="py-1.5 font-display text-2xl whitespace-nowrap"
-          >
-            Eto<span className="max-sm:hidden"> Olei</span>
-          </Link>
-          <nav aria-label="Main" className="flex items-center">
-            <ul className="flex">
-              {pages.map(({ label, href }) => (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    aria-current={pathname === href ? "page" : undefined}
-                    className={`${item} aria-[current=page]:underline`}
-                  >
-                    {label}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <a href={site.cv} className={item}>
-                  CV
-                </a>
-              </li>
-              <li>
-                <Link href="/#contact" className={item}>
-                  Contact
-                </Link>
-              </li>
-            </ul>
-            <ThemeToggle />
-          </nav>
-        </div>
-      </div>
+    <header className="flex items-center justify-between gap-3">
+      <Link href="/#main" className="py-2 font-semibold max-[400px]:sr-only">
+        {site.name}
+      </Link>
+      <nav
+        aria-label="Main"
+        className="flex items-center gap-x-4 max-[400px]:w-full max-[400px]:justify-between max-[400px]:gap-x-1 sm:gap-x-6"
+      >
+        {links.map(({ label, href }) => (
+          <a key={label} href={href} className="py-2 text-muted transition-colors hover:text-ink">
+            {label}
+          </a>
+        ))}
+        <ThemeToggle />
+      </nav>
     </header>
   );
 }

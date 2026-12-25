@@ -1,12 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Caprasimo, Figtree } from "next/font/google";
-import { Footer } from "@/components/footer";
+import { Instrument_Sans } from "next/font/google";
 import { Header } from "@/components/header";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const figtree = Figtree({ subsets: ["latin", "latin-ext"], variable: "--font-figtree" });
-const caprasimo = Caprasimo({ subsets: ["latin", "latin-ext"], weight: "400", variable: "--font-caprasimo" });
+const instrument = Instrument_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-instrument" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -19,15 +17,10 @@ export const metadata: Metadata = {
     locale: "en_GB",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: site.title }],
   },
-  twitter: { card: "summary_large_image", creator: "@teneetoe" },
+  twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#8fd6ee" },
-    { media: "(prefers-color-scheme: dark)", color: "#101a3d" },
-  ],
-};
+export const viewport: Viewport = { themeColor: "#1d1f20" };
 
 const person = {
   "@context": "https://schema.org",
@@ -35,37 +28,35 @@ const person = {
   name: site.fullName,
   alternateName: site.name,
   url: site.url,
-  image: `${site.url}/images/eto-portrait-1280.webp`,
   jobTitle: "Senior React Native Engineer",
   worksFor: { "@type": "Organization", name: "SeamlessHR" },
   address: { "@type": "PostalAddress", addressLocality: "Abuja", addressCountry: "NG" },
   sameAs: site.social.map(({ href }) => href),
 };
 
-/** Runs before the first paint, so the page never flashes the wrong theme or an unfolded scene. */
-const setup = `(function(d){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("motion")})(document.documentElement)`;
+/** Runs before the first paint, so a reader who chose light never sees a dark flash. */
+const setup = `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${figtree.variable} ${caprasimo.variable}`}
-      data-scroll-behavior="smooth"
-      suppressHydrationWarning
-    >
+    <html lang="en" className={instrument.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: setup }} />
       </head>
       <body className="font-sans antialiased">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-40 focus:bg-accent focus:px-4 focus:py-3 focus:text-on-accent"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-40 focus:bg-accent focus:px-4 focus:py-3 focus:text-ground"
         >
           Skip to content
         </a>
-        <Header />
-        {children}
-        <Footer />
+        <div className="mx-auto max-w-[47rem] px-5 pt-6 pb-16 sm:pt-10 sm:pb-24">
+          <Header />
+          {children}
+          <footer className="mt-20 text-sm text-muted">
+            © {new Date().getFullYear()} {site.fullName}
+          </footer>
+        </div>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       </body>
     </html>

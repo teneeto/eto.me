@@ -1,11 +1,11 @@
-// Resizes source images into the widths that lib/image-loader.ts asks for.
+// Resizes source images into the widths that lib/image-loader.ts asks for. Keep them in step with next.config.ts.
 // Usage: node scripts/optimize-images.mjs <folder with originals>
 // Writing new WebP files also drops camera metadata such as GPS coordinates.
 import { mkdir, readdir } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
-const WIDTHS = [384, 768, 1280];
+const WIDTHS = [384];
 const source = process.argv[2];
 const target = path.resolve("public/images");
 
